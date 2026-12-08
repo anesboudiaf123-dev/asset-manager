@@ -1,0 +1,6 @@
+# Never upload your real connection file
+db.php
+*.bak
+*.log
+.DS_Store
+Thumbs.db

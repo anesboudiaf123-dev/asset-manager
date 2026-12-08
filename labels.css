@@ -1,0 +1,53 @@
+/* QR labels page and item page. Loaded only by labels.php and item.php. */
+.lbl-opts { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px; }
+.lbl-field { display: flex; flex-direction: column; gap: 6px; flex: 0 1 330px; font-size: 13px; color: var(--muted, #5b6778); }
+.lbl-field.lbl-addr { flex: 1 1 360px; }
+.lbl-field small { font-size: 12px; opacity: .85; }
+.lbl-warn { margin: 12px 0 0; padding: 10px 14px; border-radius: 10px; background: #fff4e5; color: #8a4b00; font-size: 13.5px; }
+html[data-theme='dark'] .lbl-warn { background: #3a2a10; color: #f3c27a; }
+.lbl-check { display: inline-flex; align-items: center; gap: 8px; margin-inline-end: 12px; font-size: 14px; cursor: pointer; white-space: nowrap; }
+.lbl-check input { width: 18px; height: 18px; flex: 0 0 auto; margin: 0; accent-color: #5a27ad; }
+
+/* sheet of labels (on screen it is a preview, in print it is the real size) */
+.lbl-grid { --lw: 63mm; --lh: 38mm; --qr: 29mm; display: grid; grid-template-columns: repeat(auto-fill, var(--lw)); gap: 14px; margin-top: 8px; justify-content: start; }
+.lbl-grid.sz-l { --lw: 99mm; --lh: 57mm; --qr: 45mm; }
+.lbl { position: relative; box-sizing: border-box; width: var(--lw); height: var(--lh); display: flex; align-items: center; gap: 3mm; padding: 3mm; background: #fff; color: #111; border: 1px solid #cfd6e0; border-radius: 6px; cursor: pointer; overflow: hidden; }
+.lbl.off { opacity: .35; }
+.lbl-pick { position: absolute; top: 5px; inset-inline-end: 6px; width: 15px; height: 15px; accent-color: #5a27ad; }
+.lbl-qr { flex: 0 0 var(--qr); width: var(--qr); height: var(--qr); display: block; }
+.lbl-qr svg { width: 100%; height: 100%; display: block; }
+.lbl-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1.2mm; }
+.lbl-logo { height: 7mm; width: auto; max-width: 100%; object-fit: contain; align-self: flex-start; margin-bottom: 1mm; }
+.lbl-type { font-size: 10pt; line-height: 1.15; font-weight: 700; word-break: break-word; }
+.lbl-serial { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 8.5pt; font-weight: 700; word-break: break-all; }
+.lbl-dep { font-size: 7.5pt; color: #4a5565; }
+.sz-l .lbl-type { font-size: 14pt; } .sz-l .lbl-serial { font-size: 11.5pt; } .sz-l .lbl-dep { font-size: 10pt; } .sz-l .lbl-logo { height: 10mm; }
+
+/* item page */
+.itm-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.itm-list { display: grid; grid-template-columns: max-content 1fr; gap: 10px 22px; margin: 0 0 20px; }
+.itm-list dt { color: var(--muted, #5b6778); font-size: 13.5px; }
+.itm-list dd { margin: 0; font-weight: 600; }
+.itm-sub { font-weight: 400; color: var(--muted, #5b6778); }
+.itm-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+@media print {
+  @page { size: A4; margin: 8mm; }
+  html, body { background: #fff !important; color: #000 !important; }
+  .top, .topbar, .banner, .lbl-tools, .export-bar, .theme-toggle, footer, .navtoggle { display: none !important; }
+  main, .wrap, .card { box-shadow: none !important; border: 0 !important; background: none !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .lbl-grid { gap: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, var(--lw)); }
+  .lbl { border: 1px dashed #b9c0cb; border-radius: 0; break-inside: avoid; page-break-inside: avoid; opacity: 1; }
+  .lbl.off { display: none; }
+  .lbl-pick { display: none; }
+}
+
+/* item page: inventory check and problem reports */
+.itm-h { margin: 0 0 10px; font-size: 18px; }
+.itm-h2 { margin: 22px 0 8px; font-size: 15px; }
+.itm-last { margin: 0 0 14px; }
+.itm-form { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.itm-field { display: flex; flex-direction: column; gap: 4px; width: 100%; max-width: 420px; font-size: 13.5px; }
+.itm-field select, .itm-field input { padding: 10px 12px; font: inherit; border: 1px solid var(--line, #d5dbe4); border-radius: 8px; background: var(--card, #fff); color: inherit; }
+.itm-prob { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--line, #e3e8ef); }
+@media print { .itm-form, .itm-prob form { display: none; } }
